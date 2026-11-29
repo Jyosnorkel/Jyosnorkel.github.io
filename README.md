@@ -1,6 +1,6 @@
 # Jeffrey Yeung’s website
 
-A static GitHub Pages site. Run `python3 -m http.server 8000` from the repository root to preview it. The portfolio index is `portfolio.html` and project pages live in `projects/`. Add new pages to both the index and the project shortcuts in `index.html`.
+A static GitHub Pages site. Run `python3 -m http.server 8000` from the repository root to preview it. The portfolio index is `portfolio.html` and project pages live in `projects/`. Add new pages to both the index and the nested Portfolio links in `index.html`.
 
 ## Portfolio images to add
 

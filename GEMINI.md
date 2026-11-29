@@ -33,7 +33,7 @@ Since this is a pure static site, there is no build step.
 - **Single-File Components:** Portfolio pages share `assets/portfolio.css` and `assets/portfolio-theme.js`. Their content and navigation are plain HTML.
 - **Theme Consistency:** A theme-toggling script is present on every page. It uses `localStorage` (key: `jy-theme`) to persist the user's preference and checks `prefers-color-scheme` for the initial default.
 - **Responsive Design:** Uses `clamp()` for fluid typography and media queries to adapt the sidebar and project grid for mobile devices.
-- **Navigation:** The sidebar on the home page is revealed by a hitbox on the left edge or by clicking the toggle button. The Portfolio link opens the index. The Project shortcuts disclosure links directly to each project. Project pages link back to the portfolio.
+- **Navigation:** The sidebar on the home page is revealed by a hitbox on the left edge or by clicking the toggle button. The Portfolio link opens the index. The chevron in the Portfolio row expands the nested project links. Project pages link back to the portfolio.
 - **Adding Projects:** 
   1. Create a new HTML file in `projects/` (or use `epq.html` as a template).
   2. Add a card to the relevant section in `portfolio.html` and a shortcut in `index.html`.
