@@ -13,6 +13,8 @@
     }
 
     body {
+      --sidebar-width: min(260px, calc(100vw - 3rem));
+      --sidebar-edge: 52px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
         sans-serif;
       background: #050816;
@@ -27,7 +29,7 @@
       top: 0;
       left: 0;
       height: 100vh;
-      width: 52px;
+      width: var(--sidebar-edge);
       z-index: 20;
     }
 
@@ -36,34 +38,29 @@
       top: 0;
       left: 0;
       height: 100vh;
-      width: 260px;
+      height: 100dvh;
+      width: var(--sidebar-width);
       background: rgba(15, 23, 42, 0.97);
       border-right: 1px solid rgba(148, 163, 184, 0.3);
       box-shadow: 8px 0 24px rgba(15, 23, 42, 0.9);
-      transform: translateX(-210px);
+      transform: translateX(calc(var(--sidebar-edge) - 100%));
       transition: transform 0.25s ease-out;
       display: flex;
       flex-direction: column;
       padding: 24px 20px;
       z-index: 30;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      pointer-events: none;
     }
 
-    /* Hover behaviour for pointer devices */
-    @media (hover: hover) and (pointer: fine) {
-      body:not(.sidebar-open) .sidebar-hitbox:hover + .sidebar,
-      body:not(.sidebar-open) .sidebar:hover {
-        transform: translateX(0);
-      }
-
-      body:not(.sidebar-open) .sidebar-hitbox:hover + .sidebar ~ .sidebar-toggle,
-      body:not(.sidebar-open) .sidebar:hover ~ .sidebar-toggle {
-        transform: translateX(-60px);
-      }
+    body:not(.sidebar-open) .sidebar > * {
+      visibility: hidden;
     }
 
-    /* Click / tap behaviour */
     .sidebar-open .sidebar {
       transform: translateX(0);
+      pointer-events: auto;
     }
 
     .sidebar-toggle {
@@ -129,6 +126,7 @@
     }
 
     .sidebar-header {
+      padding-right: 32px;
       margin-bottom: 32px;
       padding-bottom: 16px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
@@ -150,6 +148,45 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .project-shortcuts {
+      font-size: .9rem;
+      padding-inline: 12px;
+    }
+
+    .project-shortcuts summary {
+      cursor: pointer;
+      padding-block: 7px;
+    }
+
+    .project-shortcuts ul {
+      list-style: none;
+    }
+
+    .project-shortcuts > ul {
+      border-left: 1px solid currentColor;
+      margin-left: 5px;
+      padding-left: 12px;
+    }
+
+    .project-shortcuts p {
+      margin: 10px 0 3px;
+      color: #aab5c7;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    .project-shortcuts a {
+      display: block;
+      padding-block: 5px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .project-shortcuts a:hover {
+      text-decoration: underline;
+      text-underline-offset: .2em;
     }
 
     .nav-link {
@@ -266,8 +303,7 @@
     }
 
     .sidebar-open .sidebar-toggle {
-      left: 280px;
-      transform: none;
+      left: calc(var(--sidebar-width) - 46px);
     }
 
     body[data-theme="light"] {
@@ -282,7 +318,8 @@
     }
 
     body[data-theme="light"] .hero-subtitle,
-    body[data-theme="light"] .sidebar-tagline {
+    body[data-theme="light"] .sidebar-tagline,
+    body[data-theme="light"] .project-shortcuts p {
       color: #4b5563;
     }
 
@@ -303,12 +340,8 @@
     }
 
     @media (max-width: 640px) {
-      .sidebar {
-        transform: translateX(-220px);
-      }
-
-      .sidebar-hitbox {
-        width: 36px;
+      body {
+        --sidebar-edge: 36px;
       }
 
       .main {
@@ -320,34 +353,75 @@
   </style>
 </head>
 <body>
-  <div class="sidebar-hitbox"></div>
-  <aside class="sidebar">
+  <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-sidebar">
+    <span class="sidebar-toggle-icon" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+  <div class="sidebar-hitbox" aria-hidden="true"></div>
+  <aside class="sidebar" id="site-sidebar">
     <header class="sidebar-header">
       <div class="sidebar-name">Jeffrey Yeung</div>
       <div class="sidebar-tagline">Personal site</div>
     </header>
-    <nav class="sidebar-nav">
-      <a class="nav-link" href="projects.html">
-        <div class="nav-icon">P</div>
-        <span>Projects</span>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a class="nav-link" href="portfolio.html">
+        <span class="nav-icon" aria-hidden="true">P</span>
+        <span>Portfolio</span>
       </a>
-      <a class="nav-link" href="ideas.html">
-        <div class="nav-icon">I</div>
-        <span>Ideas</span>
-      </a>
+      <details class="project-shortcuts">
+        <summary>Project shortcuts</summary>
+        <ul>
+          <li>
+            <p>Software and data</p>
+            <ul>
+              <li><a href="projects/lessonboard.html">Lessonboard</a></li>
+              <li><a href="projects/mycamcribs.html">MyCamCribs</a></li>
+              <li><a href="projects/tabby.html">Tabby</a></li>
+              <li><a href="projects/nba-tracker.html">NBA Tracker &amp; Shot Charts</a></li>
+              <li><a href="projects/spotify-library.html">Spotify Library</a></li>
+              <li><a href="projects/live-translation.html">Live Translation Overlay</a></li>
+              <li><a href="projects/internship-finder.html">Internship Finder</a></li>
+              <li><a href="projects/java-counter.html">Java Swing Counter</a></li>
+              <li><a href="projects/japanese-learning.html">Japanese Learning</a></li>
+              <li><a href="projects/media-drop.html">Media Drop</a></li>
+              <li><a href="projects/personal-dashboard.html">Personal Dashboard</a></li>
+              <li><a href="projects/systems-lab.html">Systems Lab</a></li>
+              <li><a href="projects/harbour-run.html">Harbour Run</a></li>
+            </ul>
+          </li>
+          <li>
+            <p>Engineering and research</p>
+            <ul>
+              <li><a href="projects/m109.html">M109 Delivery Robot</a></li>
+              <li><a href="projects/rocket-cad.html">Model Rocket CAD</a></li>
+              <li><a href="projects/valve-cad.html">Mechanical Valve CAD</a></li>
+              <li><a href="projects/mars-lander.html">Mars Lander Autopilot</a></li>
+              <li><a href="projects/magnetometer.html">Analogue Magnetometer</a></li>
+              <li><a href="projects/pico-ultrasonic.html">Pico Ultrasonic Rangefinder</a></li>
+              <li><a href="projects/wind-tunnel.html">Desktop Wind Tunnel</a></li>
+              <li><a href="projects/epq.html">Spacecraft Propulsion EPQ</a></li>
+            </ul>
+          </li>
+          <li>
+            <p>Competitions and coursework</p>
+            <ul>
+              <li><a href="projects/flood-warning.html">Flood Warning System</a></li>
+              <li><a href="projects/battlecode.html">Cambridge Battlecode 2026</a></li>
+              <li><a href="projects/prosperity.html">IMC Prosperity</a></li>
+              <li><a href="projects/part-ia-computing.html">Part IA Computing</a></li>
+            </ul>
+          </li>
+        </ul>
+      </details>
       <a class="nav-link" href="contact.html">
-        <div class="nav-icon">@</div>
+        <span class="nav-icon" aria-hidden="true">@</span>
         <span>Contact</span>
       </a>
     </nav>
   </aside>
-  <button class="sidebar-toggle" type="button" aria-label="Toggle navigation">
-    <div class="sidebar-toggle-icon" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  </button>
 
   <main class="main">
     <section class="hero">
@@ -359,7 +433,7 @@
         autonomous delivery robot to browser tools for studying and tutoring.
       </p>
       <div class="hero-links">
-        <a class="hero-link" href="projects.html">View projects</a>
+        <a class="hero-link" href="portfolio.html">View portfolio</a>
         <a class="hero-link" href="contact.html">Get in touch</a>
       </div>
     </section>
@@ -369,20 +443,44 @@
     (function () {
       var toggle = document.querySelector(".sidebar-toggle");
       var sidebar = document.querySelector(".sidebar");
+      var hitbox = document.querySelector(".sidebar-hitbox");
+      var hover = window.matchMedia("(hover: hover) and (pointer: fine)");
+      var pinned = false;
 
-      if (!toggle || !sidebar) return;
+      function setOpen(open) {
+        document.body.classList.toggle("sidebar-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
 
-      toggle.addEventListener("click", function (event) {
-        event.stopPropagation();
-        document.body.classList.toggle("sidebar-open");
+      toggle.addEventListener("click", function () {
+        pinned = toggle.getAttribute("aria-expanded") === "false";
+        setOpen(pinned);
       });
 
-      sidebar.addEventListener("click", function (event) {
-        event.stopPropagation();
+      hitbox.addEventListener("pointerenter", function (event) {
+        if (hover.matches && event.pointerType === "mouse") setOpen(true);
       });
 
-      document.addEventListener("click", function () {
-        document.body.classList.remove("sidebar-open");
+      [hitbox, sidebar, toggle].forEach(function (element) {
+        element.addEventListener("pointerleave", function (event) {
+          if (pinned || !hover.matches || event.pointerType !== "mouse") return;
+          if (sidebar.contains(event.relatedTarget) || event.relatedTarget === hitbox ||
+              toggle.contains(event.relatedTarget) || sidebar.contains(document.activeElement)) return;
+          setOpen(false);
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (sidebar.contains(event.target) || toggle.contains(event.target)) return;
+        pinned = false;
+        setOpen(false);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") === "false") return;
+        pinned = false;
+        setOpen(false);
+        toggle.focus();
       });
     })();
 
